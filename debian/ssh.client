@@ -1,0 +1,19 @@
+## /etc/ssh/ssh_config.d/00-hardening.conf
+
+Host *
+
+StrictHostKeyChecking ask
+HashKnownHosts yes
+VerifyHostKeyDNS ask
+IdentitiesOnly yes
+PreferredAuthentications publickey,keyboard-interactive,password
+ForwardAgent no
+ForwardX11 no
+#AllowAgentForwarding no
+PermitLocalCommand no
+
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,ssh-ed25519,sk-ssh-ed25519@openssh.com,rsa-sha2-512,rsa-sha2-256
+HostKeyAlgorithms ssh-mldsa44-ed25519,ssh-ed25519
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-128-etm@openssh.com
